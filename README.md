@@ -2,8 +2,7 @@
 An enterprise Healthcare Management SaaS
 Built with Next.js, TypeScript, Material UI (MUI), Prisma, and PostgreSQL.
 
-## Project Status: In Development
-Current Focus: Authentication and Role-Based Access Control.
+## live demo: https://corepulse-kappa.vercel.app/
 
 CorePulse is a specialized SaaS platform designed to bridge the gap between clinical nursing oversight and patient recovery. By providing distinct interfaces for Healthcare Providers (Nurses) and Patients, the system ensures real-time compliance tracking and personalized recovery guidance.
 
@@ -20,7 +19,7 @@ UI Consistency: A unified design system built exclusively with MUI for a profess
 
 ## Development Roadmap
 
-### Phase 1: Foundation — Complete
+### Phase 1: Foundation
 - Clean Framework Initialization with Strict TypeScript
 - MUI Theme Registry and Custom Medical Branding Setup
 - Full layout and responsive design for the Home Page
@@ -28,19 +27,17 @@ UI Consistency: A unified design system built exclusively with MUI for a profess
 - Prisma schema and PostgreSQL setup (`User` and `Medication` models)
 - Database seeding with demo nurse and patient accounts
 
-### Phase 2: Authentication and Authorization — Complete
+### Phase 2: Authentication and Authorization
 - Auth.js v5 Credentials provider with hashed password verification
 - JWT session strategy
 - Login page
 - Role-based route protection via middleware 
 
-### Phase 3: Clinical Dashboard (Nurse View) - In Progress
-- Patient Monitoring DataGrid for oversight
-- Compliance Tracking and Medical Reporting modules
+### Phase 3: Clinical Dashboard (Nurse View) 
+- Patient data view in details 
 
-### Phase 4: Recovery Dashboard (Patient View) - In Progress
-- Daily Medication and Task Checklist
-- Conditional UI rendering based on active medications and care plans
+### Phase 4: Recovery Dashboard (Patient View) 
+- Daily Medication and instructions 
 
 ## Tech Stack
 - Framework: Next.js (App Router)
