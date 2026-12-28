@@ -21,8 +21,8 @@ export const verifySession = cache(async () => {
 export const getMyMedications = cache(async () => {
   const { userId, role } = await verifySession();
 
-  if (role === "NURSE") redirect("/nurse/dashboard");
-  if (role !== "PATIENT") redirect("/login");
+  if (role === "NURSE") redirect("/nurseDashboard");
+  if (role !== "PATIENT") redirect("/auth");
 
   return prisma.medication.findMany({
     where: { patientId: userId, isActive: true },
@@ -40,14 +40,14 @@ export const getMyMedications = cache(async () => {
 export const getDepartmentPatients = cache(async () => {
   const { userId, role } = await verifySession();
 
-  if (role === "PATIENT") redirect("/patient/dashboard");
-  if (role !== "NURSE") redirect("/login");
+  if (role === "PATIENT") redirect("/patientDashboard");
+  if (role !== "NURSE") redirect("/auth");
 
   const nurse = await prisma.user.findUnique({
     where: { id: userId },
     select: { department: true },
   });
-  if (!nurse) redirect("/login");
+  if (!nurse) redirect("/auth");
 
   return prisma.user.findMany({
     where: { role: "PATIENT", department: nurse.department },
