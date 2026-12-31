@@ -15,13 +15,21 @@ import {
   Typography,
 } from "@mui/material";
 
+import DemoLoginButtons, { type DemoCredentials } from "./DemoLoginButtons";
+
 export default function LoginForm() {
-  const router = useRouter(); 
+  const router = useRouter();
   const [medicalId, setMedicalId] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [role, setRole] = useState<Role | null>(null);
+
+  function handleDemoFill(credentials: DemoCredentials) {
+    setError("");
+    setMedicalId(String(credentials.medicalId));
+    setPassword(credentials.password);
+  }
 
   async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -57,9 +65,8 @@ export default function LoginForm() {
     }
   }
 
-
   if (role) {
-    return <WelcomScreen role={role} />; 
+    return <WelcomScreen role={role} />;
   }
 
   return (
@@ -115,6 +122,8 @@ export default function LoginForm() {
           >
             {submitting ? "Signing in…" : "Sign in"}
           </Button>
+
+          <DemoLoginButtons onFill={handleDemoFill} />
         </CardContent>
       </Card>
     </Box>
